@@ -1,0 +1,389 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz cumpleaños</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: white;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 15%, #203d75 0%, #101a38 42%, #050916 100%);
+}
+
+#stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px #b9dcff;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .2; }
+  to { opacity: 1; }
+}
+
+.moon {
+  width: 90px;
+  height: 90px;
+  margin: 55px auto 25px;
+  border-radius: 50%;
+  background: #e1efff;
+  box-shadow: 0 0 30px #91c5ff, 0 0 75px #397bdc;
+  position: relative;
+  z-index: 1;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: 90%;
+  max-width: 650px;
+  margin: auto;
+  padding: 20px 10px 60px;
+}
+
+.subtitle {
+  color: #c6dcff;
+  letter-spacing: 4px;
+  font-size: 12px;
+}
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(48px, 11vw, 78px);
+  color: #e0edff;
+  text-shadow: 0 0 15px #7bbaff, 0 0 35px #478dff;
+  margin: 15px 0;
+}
+
+.intro {
+  color: #cbdcff;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+button {
+  margin-top: 28px;
+  padding: 14px 28px;
+  border: 1px solid #a9d1ff;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #315b9d, #142b59);
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 0 22px #4b8ee8;
+  transition: .3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 32px #8ac5ff;
+}
+
+#letter {
+  display: none;
+  margin: 35px auto;
+  padding: 25px;
+  border: 1px solid #779bd4;
+  border-radius: 18px;
+  background: rgba(10, 23, 52, .9);
+  box-shadow: 0 0 30px rgba(104, 157, 255, .3);
+  text-align: left;
+  line-height: 1.9;
+  animation: appear 1s ease;
+  color: #e3edff;
+  font-size: 14px;
+}
+
+#letter h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 43px;
+  text-align: center;
+  color: #dceaff;
+  text-shadow: 0 0 15px #65aaff;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* MARIPOSAS AZULES LUMINOSAS */
+
+.butterfly {
+  position: fixed;
+  top: 105vh;
+  left: 50%;
+  width: 66px;
+  height: 65px;
+  z-index: 5;
+  pointer-events: none;
+  animation: fly var(--duration) ease-out forwards;
+  filter: drop-shadow(0 0 8px #42aaff);
+}
+
+.wings {
+  position: absolute;
+  inset: 0;
+  animation: flap .32s ease-in-out infinite alternate;
+  transform-origin: center;
+}
+
+.wing {
+  position: absolute;
+  width: 29px;
+  height: 39px;
+  border: 1.5px solid #d9f1ff;
+  background:
+    repeating-linear-gradient(155deg,
+      transparent 0px,
+      transparent 8px,
+      rgba(220,245,255,.55) 9px,
+      transparent 10px),
+    linear-gradient(135deg, #a8eaff 0%, #37b8ff 25%, #0875d8 65%, #173b91 100%);
+  box-shadow:
+    inset 0 0 9px #d7f6ff,
+    0 0 9px #4bbaff;
+}
+
+.wing::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px dotted rgba(255,255,255,.9);
+  border-radius: inherit;
+}
+
+.wing.left {
+  left: 3px;
+  top: 2px;
+  border-radius: 95% 12% 75% 30%;
+  transform: rotate(-13deg);
+}
+
+.wing.right {
+  right: 3px;
+  top: 2px;
+  border-radius: 12% 95% 30% 75%;
+  transform: rotate(13deg);
+}
+
+.wing.lower {
+  top: 27px;
+  width: 25px;
+  height: 30px;
+}
+
+.wing.lower.left {
+  left: 7px;
+  border-radius: 25% 65% 85% 75%;
+  transform: rotate(15deg);
+}
+
+.wing.lower.right {
+  right: 7px;
+  border-radius: 65% 25% 75% 85%;
+  transform: rotate(-15deg);
+}
+
+.body-butterfly {
+  position: absolute;
+  z-index: 2;
+  left: 31px;
+  top: 13px;
+  width: 4px;
+  height: 39px;
+  border-radius: 50%;
+  background: linear-gradient(#dff8ff, #173b80);
+  box-shadow: 0 0 7px #a8eaff;
+}
+
+.body-butterfly::before,
+.body-butterfly::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  width: 1px;
+  height: 13px;
+  background: #dff8ff;
+}
+
+.body-butterfly::before {
+  left: 0;
+  transform: rotate(-25deg);
+}
+
+.body-butterfly::after {
+  right: 0;
+  transform: rotate(25deg);
+}
+
+@keyframes flap {
+  from { transform: scaleX(.55); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes fly {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(.65);
+    opacity: 0;
+  }
+  12% { opacity: 1; }
+  65% {
+    transform: translate(var(--x), var(--y)) rotate(var(--rotation)) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--x2), var(--y2)) rotate(var(--rotation)) scale(.75);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<div class="moon"></div>
+
+<div class="container">
+  <p class="subtitle">UN DÍA ESPECIAL</p>
+
+  <h1>Feliz cumpleaños</h1>
+
+  <p class="intro">
+    Hoy el universo tiene una razón más para brillar.
+  </p>
+
+  <button onclick="openLetter()">
+    Descubre tu sorpresa
+  </button>
+
+  <div id="letter">
+    <h2>Para ti</h2>
+
+    Hoy es un día muy especial, porque celebra la vida de una persona que tiene una forma única de hacer que todo sea un poquito más bonito.
+
+    <p>
+      Quiero desearte un cumpleaños lleno de felicidad, momentos inolvidables y sonrisas sinceras. Espero que cada uno de tus sueños se vaya haciendo realidad y que nunca te falten motivos para sonreír.
+    </p>
+
+    <p>
+      Me alegra muchísimo haberte conocido. Quizás no siempre te lo diga, pero eres una persona a la que le tengo un cariño muy especial. Hay personas que llegan sin avisar y terminan convirtiéndose en alguien importante.
+    </p>
+
+    <p>
+      Espero que nunca dejes de creer en ti, porque tienes muchas cosas bonitas por delante. Ojalá este nuevo año de vida te traiga experiencias increíbles y personas que te hagan tan feliz como mereces.
+    </p>
+
+    <p>
+      Disfruta muchísimo tu día. Nunca olvides lo especial que eres.
+    </p>
+
+    <p style="text-align:center;">
+      Con mucho cariño,<br>
+      alguien que te aprecia.
+    </p>
+  </div>
+</div>
+
+<script>
+// Crear las estrellas
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 100; i++) {
+  const star = document.createElement("div");
+  star.className = "star";
+  star.style.left = Math.random() * 100 + "vw";
+  star.style.top = Math.random() * 100 + "vh";
+  star.style.animationDelay = Math.random() * 2 + "s";
+  stars.appendChild(star);
+}
+
+// Abrir la sorpresa
+let butterfliesCreated = false;
+
+function openLetter() {
+  document.getElementById("letter").style.display = "block";
+
+  if (!butterfliesCreated) {
+    createButterflies();
+    butterfliesCreated = true;
+  }
+
+  document.getElementById("letter").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+// Crear solamente 12 mariposas
+function createButterflies() {
+  for (let i = 0; i < 12; i++) {
+    const butterfly = document.createElement("div");
+    butterfly.className = "butterfly";
+
+    butterfly.innerHTML = `
+      <div class="wings">
+        <div class="wing left"></div>
+        <div class="wing right"></div>
+        <div class="wing lower left"></div>
+        <div class="wing lower right"></div>
+        <div class="body-butterfly"></div>
+      </div>
+    `;
+
+    const x = (Math.random() * 110 - 55);
+    const y = -(65 + Math.random() * 25);
+    const x2 = x + (Math.random() * 30 - 15);
+    const y2 = y - 15;
+
+    butterfly.style.left = (35 + Math.random() * 30) + "vw";
+    butterfly.style.setProperty("--x", x + "vw");
+    butterfly.style.setProperty("--y", y + "vh");
+    butterfly.style.setProperty("--x2", x2 + "vw");
+    butterfly.style.setProperty("--y2", y2 + "vh");
+    butterfly.style.setProperty(
+      "--rotation",
+      (Math.random() * 100 - 50) + "deg"
+    );
+    butterfly.style.setProperty(
+      "--duration",
+      (5 + Math.random() * 2) + "s"
+    );
+
+    document.body.appendChild(butterfly);
+
+    setTimeout(() => {
+      butterfly.remove();
+    }, 8000);
+  }
+}
+</script>
+
+</body>
+</html>
